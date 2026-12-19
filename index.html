@@ -79,27 +79,11 @@
           </div>
 
           <div class="overview-grid">
-            <div class="chart" role="img" aria-label="Сравнение на необходимите контакти, потенциални клиенти и клиенти">
-              <div class="chart-scale" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
-              <div class="chart-bars">
-                <div class="chart-row">
-                  <span class="chart-label" data-i18n="prospects">Контакти</span>
-                  <div class="bar-track"><div class="bar-fill prospects-bar" id="prospects-bar"></div></div>
-                  <strong id="prospects-chart-count">—</strong>
-                </div>
-                <div class="chart-row">
-                  <span class="chart-label" data-i18n="leads">Потенциални клиенти</span>
-                  <div class="bar-track"><div class="bar-fill leads-bar" id="leads-bar"></div></div>
-                  <strong id="leads-chart-count">—</strong>
-                </div>
-                <div class="chart-row">
-                  <span class="chart-label" data-i18n="customers">Клиенти</span>
-                  <div class="bar-track"><div class="bar-fill customers-bar" id="customers-bar"></div></div>
-                  <strong id="customers-chart-count">—</strong>
-                </div>
-              </div>
+            <div class="chart" role="img" aria-label="Разбивка по месеци на необходимите контакти, потенциални клиенти и клиенти">
+              <div class="chart-months-axis" aria-hidden="true"><span data-i18n="monthsAxis">Месеци</span></div>
+              <div class="chart-months" id="chart-months"></div>
+              <div class="chart-x-axis" id="chart-x-axis"></div>
             </div>
-
             <div class="metric-cards" aria-live="polite">
               <article class="metric-card prospects-card">
                 <div class="metric-top"><span class="metric-icon" aria-hidden="true">▤</span><span class="metric-share" id="prospects-share">100%</span></div>
