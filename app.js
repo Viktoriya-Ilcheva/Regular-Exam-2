@@ -192,7 +192,11 @@ function calculate() {
   updateMetric("customers", customers, customerShare, maxCount);
   document.querySelector("#leads-progress").style.width = `${leadShare}%`;
   document.querySelector("#customers-progress").style.width = `${customerShare}%`;
+change-style
+  renderMonthlyChart(prospects, leads, customers, startDate, endDate);
+
   const dateFormatter = new Intl.DateTimeFormat(translations[elements.language.value].locale);
+ main
   document.querySelector("#campaign-period").textContent = startDate && endDate
     ? `${dateFormatter.format(new Date(`${startDate}T12:00:00`))} — ${dateFormatter.format(new Date(`${endDate}T12:00:00`))}`
     : "—";
