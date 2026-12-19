@@ -21,14 +21,11 @@ const translations = {
     formulaNote: "Броят на клиентите, потенциалните клиенти и контактите се закръгля нагоре до цяло число.",
     invalidInput: "Въведете оборот, по-голям от 0, и средна стойност на поръчка, по-голяма от 0.",
     invalidDates: "Крайната дата трябва да е след началната дата.",
-redesign-chart-layout
     monthsAxis: "Месеци",
     peopleUnit: "човека",
-    monthLabel: "Месец"
-
+    monthLabel: "Месец",
     locale: "bg-BG",
     currencyNames: { EUR: "Евро", BGN: "Български лев", USD: "Щатски долар" }
-main
   },
   en: {
     language: "Language",
@@ -52,11 +49,9 @@ main
     formulaNote: "Required customers, leads, and prospects are rounded up to whole numbers.",
     invalidInput: "Enter a revenue greater than 0 and an average order value greater than 0.",
     invalidDates: "The end date must be after the start date.",
-    redesign-chart-layout
     monthsAxis: "Months",
     peopleUnit: "people",
-    monthLabel: "Month"
-
+    monthLabel: "Month",
     locale: "en-US",
     currencyNames: { EUR: "Euro", BGN: "Bulgarian lev", USD: "US dollar" }
   },
@@ -82,9 +77,11 @@ main
     formulaNote: "El número de clientes, clientes potenciales y contactos se redondea hacia arriba al entero más próximo.",
     invalidInput: "Introduzca unos ingresos superiores a 0 y un valor medio del pedido superior a 0.",
     invalidDates: "La fecha de fin debe ser posterior a la fecha de inicio.",
+    monthsAxis: "Meses",
+    peopleUnit: "personas",
+    monthLabel: "Mes",
     locale: "es-ES",
     currencyNames: { EUR: "Euro", BGN: "Lev búlgaro", USD: "Dólar estadounidense" }
-    main
   }
 };
 
@@ -120,7 +117,8 @@ function formatDateInput(date) {
 
 const monthAbbreviations = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-  bg: ["яну", "фев", "мар", "апр", "май", "юни", "юли", "авг", "сеп", "окт", "ное", "дек"]
+  bg: ["яну", "фев", "мар", "апр", "май", "юни", "юли", "авг", "сеп", "окт", "ное", "дек"],
+  es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 };
 
 function formatDateDisplay(dateString) {
@@ -278,18 +276,7 @@ function calculate() {
   updateMetric("customers", customers, customerShare);
   document.querySelector("#leads-progress").style.width = `${leadShare}%`;
   document.querySelector("#customers-progress").style.width = `${customerShare}%`;
-  redesign-chart-layout
   renderMonthlyChart(prospects, leads, customers, startDate, endDate);
-
-change-style
-  renderMonthlyChart(prospects, leads, customers, startDate, endDate);
-
-  const dateFormatter = new Intl.DateTimeFormat(translations[elements.language.value].locale);
- main
- main
-  document.querySelector("#campaign-period").textContent = startDate && endDate
-    ? `${dateFormatter.format(new Date(`${startDate}T12:00:00`))} — ${dateFormatter.format(new Date(`${endDate}T12:00:00`))}`
-    : "—";
 }
 
 [
