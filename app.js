@@ -153,6 +153,7 @@ function calculate() {
   updateMetric("customers", customers, customerShare, maxCount);
   document.querySelector("#leads-progress").style.width = `${leadShare}%`;
   document.querySelector("#customers-progress").style.width = `${customerShare}%`;
+  renderMonthlyChart(prospects, leads, customers, startDate, endDate);
   document.querySelector("#campaign-period").textContent = startDate && endDate
     ? `${new Intl.DateTimeFormat(elements.language.value === "bg" ? "bg-BG" : "en-US").format(new Date(`${startDate}T12:00:00`))} — ${new Intl.DateTimeFormat(elements.language.value === "bg" ? "bg-BG" : "en-US").format(new Date(`${endDate}T12:00:00`))}`
     : "—";
