@@ -58,6 +58,8 @@ const elements = {
   currency: document.querySelector("#currency"),
   start: document.querySelector("#campaign-start"),
   end: document.querySelector("#campaign-end"),
+  startText: document.querySelector("#campaign-start-text"),
+  endText: document.querySelector("#campaign-end-text"),
   revenue: document.querySelector("#revenue"),
   orderValue: document.querySelector("#order-value"),
   leadRate: document.querySelector("#lead-rate"),
@@ -65,12 +67,11 @@ const elements = {
   validation: document.querySelector("#validation-message")
 };
 
-const currencySymbols = { EUR: "€", BGN: "лв.", USD: "$" };
+const currencySymbols = { EUR: "€", USD: "$" };
 
 function setDefaultDates() {
-  const start = new Date();
-  const end = new Date(start);
-  end.setMonth(end.getMonth() + 6);
+  const start = new Date(2026, 4, 8);
+  const end = new Date(2026, 10, 4);
   elements.start.value = formatDateInput(start);
   elements.end.value = formatDateInput(end);
 }
@@ -80,6 +81,26 @@ function formatDateInput(date) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
+}
+
+const monthAbbreviations = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  bg: ["яну", "фев", "мар", "апр", "май", "юни", "юли", "авг", "сеп", "окт", "ное", "дек"]
+};
+
+function formatDateDisplay(dateString) {
+  if (!dateString) return "";
+  const date = new Date(`${dateString}T12:00:00`);
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = monthAbbreviations[elements.language.value][date.getMonth()];
+  const monthCapitalized = month.charAt(0).toUpperCase() + month.slice(1);
+  const year = date.getFullYear();
+  return `${day}-${monthCapitalized}-${year}`;
+}
+
+function updateDateDisplays() {
+  elements.startText.value = formatDateDisplay(elements.start.value);
+  elements.endText.value = formatDateDisplay(elements.end.value);
 }
 
 function formatNumber(value) {
@@ -188,6 +209,7 @@ function calculate() {
   document.querySelector("#prospect-rate-value").textContent = `${prospectRate}%`;
   updateRangeBackground(elements.leadRate);
   updateRangeBackground(elements.prospectRate);
+  updateDateDisplays();
 
   if (!Number.isFinite(revenue) || !Number.isFinite(orderValue) || revenue <= 0 || orderValue <= 0) {
     showValidation(language.invalidInput);

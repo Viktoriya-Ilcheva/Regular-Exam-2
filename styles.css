@@ -89,6 +89,19 @@ button, input, select { font: inherit; }
 }
 
 .field input[type="date"] { color-scheme: dark; }
+.date-input-wrap { position: relative; }
+.date-text { cursor: pointer; }
+.date-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
 .input-with-prefix { position: relative; }
 .input-with-prefix input { padding-left: 31px; }
 .currency-prefix {

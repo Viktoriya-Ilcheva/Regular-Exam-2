@@ -28,19 +28,24 @@
           <label for="currency" data-i18n="currency">Валута</label>
           <select id="currency" aria-label="Валута">
             <option value="EUR">€ Евро</option>
-            <option value="BGN">лв. Български лев</option>
             <option value="USD">$ Щатски долар</option>
           </select>
         </div>
 
         <div class="field">
           <label for="campaign-start" data-i18n="campaignStart">Начало на кампанията</label>
-          <input id="campaign-start" type="date">
+          <div class="date-input-wrap">
+            <input id="campaign-start-text" class="date-text" type="text" readonly tabindex="-1" aria-hidden="true">
+            <input id="campaign-start" type="date" class="date-native">
+          </div>
         </div>
 
         <div class="field">
           <label for="campaign-end" data-i18n="campaignEnd">Край на кампанията</label>
-          <input id="campaign-end" type="date">
+          <div class="date-input-wrap">
+            <input id="campaign-end-text" class="date-text" type="text" readonly tabindex="-1" aria-hidden="true">
+            <input id="campaign-end" type="date" class="date-native">
+          </div>
         </div>
 
         <div class="field">
