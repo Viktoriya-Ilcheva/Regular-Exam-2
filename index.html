@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a28">
+    <title>LeadPredictor — калкулатор за продажби</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard" aria-labelledby="app-title">
+      <aside class="settings-panel">
+        <a class="brand" href="#" aria-label="LeadPredictor начало">
+          <span class="brand-icon" aria-hidden="true">◆</span>
+          <span>Lead<span class="brand-light">Predictor</span></span>
+        </a>
+
+        <div class="field">
+          <label for="language" data-i18n="language">Език</label>
+          <select id="language">
+            <option value="bg">🇧🇬 Български</option>
+            <option value="en">🇬🇧 English</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="currency" data-i18n="currency">Валута</label>
+          <select id="currency" aria-label="Валута">
+            <option value="EUR">€ Евро</option>
+            <option value="BGN">лв. Български лев</option>
+            <option value="USD">$ Щатски долар</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="campaign-start" data-i18n="campaignStart">Начало на кампанията</label>
+          <input id="campaign-start" type="date">
+        </div>
+
+        <div class="field">
+          <label for="campaign-end" data-i18n="campaignEnd">Край на кампанията</label>
+          <input id="campaign-end" type="date">
+        </div>
+
+        <div class="field">
+          <label for="revenue" data-i18n="revenue">Желан оборот</label>
+          <div class="input-with-prefix">
+            <span class="currency-prefix" aria-hidden="true">€</span>
+            <input id="revenue" type="number" min="0" step="100" value="10000" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="order-value" data-i18n="orderValue">Средна стойност на поръчка</label>
+          <div class="input-with-prefix">
+            <span class="currency-prefix" aria-hidden="true">€</span>
+            <input id="order-value" type="number" min="0" step="50" value="1000" inputmode="decimal">
+          </div>
+        </div>
+      </aside>
+
+      <section class="main-content">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow" data-i18n="eyebrow">ПРОГНОЗА НА ПРОДАЖБИТЕ</p>
+            <h1 id="app-title" data-i18n="title">Калкулатор за клиенти</h1>
+          </div>
+          <span class="status-pill"><span class="status-dot"></span><span data-i18n="live">Изчисления в реално време</span></span>
+        </header>
+
+        <section class="overview-card" aria-labelledby="funnel-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="overview">ОБЩ ПРЕГЛЕД</p>
+              <h2 id="funnel-title" data-i18n="funnelTitle">Необходима фуния</h2>
+            </div>
+            <span class="period-label"><span aria-hidden="true">▦</span> <span id="campaign-period">—</span></span>
+          </div>
+
+          <div class="overview-grid">
+            <div class="chart" role="img" aria-label="Сравнение на необходимите контакти, потенциални клиенти и клиенти">
+              <div class="chart-scale" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+              <div class="chart-bars">
+                <div class="chart-row">
+                  <span class="chart-label" data-i18n="prospects">Контакти</span>
+                  <div class="bar-track"><div class="bar-fill prospects-bar" id="prospects-bar"></div></div>
+                  <strong id="prospects-chart-count">—</strong>
+                </div>
+                <div class="chart-row">
+                  <span class="chart-label" data-i18n="leads">Потенциални клиенти</span>
+                  <div class="bar-track"><div class="bar-fill leads-bar" id="leads-bar"></div></div>
+                  <strong id="leads-chart-count">—</strong>
+                </div>
+                <div class="chart-row">
+                  <span class="chart-label" data-i18n="customers">Клиенти</span>
+                  <div class="bar-track"><div class="bar-fill customers-bar" id="customers-bar"></div></div>
+                  <strong id="customers-chart-count">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-cards" aria-live="polite">
+              <article class="metric-card prospects-card">
+                <div class="metric-top"><span class="metric-icon" aria-hidden="true">▤</span><span class="metric-share" id="prospects-share">100%</span></div>
+                <h3 data-i18n="prospects">Контакти</h3>
+                <p class="metric-value" id="prospects-count">—</p>
+                <div class="metric-track"><span style="width:100%"></span></div>
+              </article>
+              <article class="metric-card leads-card">
+                <div class="metric-top"><span class="metric-icon" aria-hidden="true">♟</span><span class="metric-share" id="leads-share">—</span></div>
+                <h3 data-i18n="leads">Потенциални клиенти</h3>
+                <p class="metric-value" id="leads-count">—</p>
+                <div class="metric-track"><span id="leads-progress"></span></div>
+              </article>
+              <article class="metric-card customers-card">
+                <div class="metric-top"><span class="metric-icon" aria-hidden="true">✦</span><span class="metric-share" id="customers-share">—</span></div>
+                <h3 data-i18n="customers">Клиенти</h3>
+                <p class="metric-value" id="customers-count">—</p>
+                <div class="metric-track"><span id="customers-progress"></span></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="rates-card" aria-labelledby="rates-title">
+          <div class="section-heading rates-heading">
+            <div>
+              <p class="eyebrow" data-i18n="conversion">КОНВЕРСИЯ</p>
+              <h2 id="rates-title" data-i18n="ratesTitle">Процент на отговорите</h2>
+            </div>
+            <span class="info-mark" title="Промяната на процентите преизчислява фунията">i</span>
+          </div>
+
+          <div class="rate-control">
+            <div class="rate-label-row">
+              <label for="lead-rate" data-i18n="leadResponse">Процент на отговор от потенциални клиенти</label>
+              <output id="lead-rate-value" for="lead-rate">40%</output>
+            </div>
+            <input id="lead-rate" class="range-input lead-range" type="range" min="1" max="100" value="40">
+            <div class="range-limits"><span>1%</span><span>100%</span></div>
+          </div>
+
+          <div class="rate-control">
+            <div class="rate-label-row">
+              <label for="prospect-rate" data-i18n="prospectResponse">Процент на отговор от контакти</label>
+              <output id="prospect-rate-value" for="prospect-rate">20%</output>
+            </div>
+            <input id="prospect-rate" class="range-input prospect-range" type="range" min="1" max="100" value="20">
+            <div class="range-limits"><span>1%</span><span>100%</span></div>
+          </div>
+        </section>
+
+        <p class="validation-message" id="validation-message" role="alert" hidden></p>
+        <footer class="formula-note" data-i18n="formulaNote">Броят на клиентите, потенциалните клиенти и контактите се закръгля нагоре до цяло число.</footer>
+      </section>
+    </main>
+  </body>
+</html>
