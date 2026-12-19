@@ -21,9 +21,14 @@ const translations = {
     formulaNote: "Броят на клиентите, потенциалните клиенти и контактите се закръгля нагоре до цяло число.",
     invalidInput: "Въведете оборот, по-голям от 0, и средна стойност на поръчка, по-голяма от 0.",
     invalidDates: "Крайната дата трябва да е след началната дата.",
+redesign-chart-layout
     monthsAxis: "Месеци",
     peopleUnit: "човека",
     monthLabel: "Месец"
+
+    locale: "bg-BG",
+    currencyNames: { EUR: "Евро", BGN: "Български лев", USD: "Щатски долар" }
+main
   },
   en: {
     language: "Language",
@@ -47,9 +52,39 @@ const translations = {
     formulaNote: "Required customers, leads, and prospects are rounded up to whole numbers.",
     invalidInput: "Enter a revenue greater than 0 and an average order value greater than 0.",
     invalidDates: "The end date must be after the start date.",
+    redesign-chart-layout
     monthsAxis: "Months",
     peopleUnit: "people",
     monthLabel: "Month"
+
+    locale: "en-US",
+    currencyNames: { EUR: "Euro", BGN: "Bulgarian lev", USD: "US dollar" }
+  },
+  es: {
+    language: "Idioma",
+    currency: "Moneda",
+    campaignStart: "Inicio de la campaña",
+    campaignEnd: "Fin de la campaña",
+    revenue: "Ingresos objetivo",
+    orderValue: "Valor medio del pedido",
+    eyebrow: "PREVISIÓN DE VENTAS",
+    title: "Calculadora de clientes",
+    live: "Cálculos en tiempo real",
+    overview: "RESUMEN",
+    funnelTitle: "Embudo necesario",
+    prospects: "Contactos",
+    leads: "Clientes potenciales",
+    customers: "Clientes",
+    conversion: "CONVERSIÓN",
+    ratesTitle: "Tasas de respuesta",
+    leadResponse: "Tasa de respuesta de clientes potenciales",
+    prospectResponse: "Tasa de respuesta de contactos",
+    formulaNote: "El número de clientes, clientes potenciales y contactos se redondea hacia arriba al entero más próximo.",
+    invalidInput: "Introduzca unos ingresos superiores a 0 y un valor medio del pedido superior a 0.",
+    invalidDates: "La fecha de fin debe ser posterior a la fecha de inicio.",
+    locale: "es-ES",
+    currencyNames: { EUR: "Euro", BGN: "Lev búlgaro", USD: "Dólar estadounidense" }
+    main
   }
 };
 
@@ -104,7 +139,16 @@ function updateDateDisplays() {
 }
 
 function formatNumber(value) {
-  return new Intl.NumberFormat(elements.language.value === "bg" ? "bg-BG" : "en-US").format(value);
+  return new Intl.NumberFormat(translations[elements.language.value].locale).format(value);
+}
+
+function updateCurrencyOptions() {
+  const language = translations[elements.language.value];
+  document.querySelectorAll("#currency option").forEach((option) => {
+    const symbol = currencySymbols[option.value];
+    option.textContent = `${symbol} ${language.currencyNames[option.value]}`;
+  });
+  elements.currency.setAttribute("aria-label", language.currency);
 }
 
 function setLanguage() {
@@ -113,6 +157,7 @@ function setLanguage() {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = translations[language][element.dataset.i18n];
   });
+  updateCurrencyOptions();
   calculate();
 }
 
@@ -233,9 +278,17 @@ function calculate() {
   updateMetric("customers", customers, customerShare);
   document.querySelector("#leads-progress").style.width = `${leadShare}%`;
   document.querySelector("#customers-progress").style.width = `${customerShare}%`;
+  redesign-chart-layout
   renderMonthlyChart(prospects, leads, customers, startDate, endDate);
+
+change-style
+  renderMonthlyChart(prospects, leads, customers, startDate, endDate);
+
+  const dateFormatter = new Intl.DateTimeFormat(translations[elements.language.value].locale);
+ main
+ main
   document.querySelector("#campaign-period").textContent = startDate && endDate
-    ? `${new Intl.DateTimeFormat(elements.language.value === "bg" ? "bg-BG" : "en-US").format(new Date(`${startDate}T12:00:00`))} — ${new Intl.DateTimeFormat(elements.language.value === "bg" ? "bg-BG" : "en-US").format(new Date(`${endDate}T12:00:00`))}`
+    ? `${dateFormatter.format(new Date(`${startDate}T12:00:00`))} — ${dateFormatter.format(new Date(`${endDate}T12:00:00`))}`
     : "—";
 }
 
@@ -251,4 +304,5 @@ function calculate() {
 elements.language.addEventListener("change", setLanguage);
 elements.currency.addEventListener("change", updateCurrency);
 setDefaultDates();
+updateCurrencyOptions();
 calculate();
